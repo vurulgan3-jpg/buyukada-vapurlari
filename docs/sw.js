@@ -1,5 +1,5 @@
 // Önce ağ (yeni tarife hemen gelsin), ağ yoksa ya da yavaşsa kayıtlı sürüm
-const C='buyukada-ff750b8bf9',F=['./','manifest.webmanifest','fredoka-latin.woff2','fredoka-latin-ext.woff2','icon-192.png','apple-touch-icon.png'];
+const C='buyukada-5212148c0e',F=['./','manifest.webmanifest','fredoka-latin.woff2','fredoka-latin-ext.woff2','icon-192.png','apple-touch-icon.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(new Request(u,{cache:'reload'})).catch(x=>{if(u==='./')throw x})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('buyukada-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;

@@ -8,12 +8,13 @@ Uygulamanın adresini Safari'de aç, Paylaş düğmesine, sonra "Ana Ekrana Ekle
 ## Neyi nerede değiştiririm?
 | Dosya | İçinde ne var |
 | --- | --- |
-| `src/data.js` | Sefer saatleri, tatiller, yolculuk süreleri, kaynaklar |
+| `src/data.js` | Gidiş (`LINES`) ve dönüş (`BACK`) saatleri, tatiller, yolculuk süreleri, kaynaklar |
 | `src/ops.js` | Kurum renkleri (gündüz, akşam, gece) |
 | `src/art.js` | Gemiler ve ortak çizim parçaları |
 | `src/piers.js` | İskeleler |
 | `src/engine.js` | Saat, güneş ve sahne: dalga, bulut, martı, gemi konumu |
-| `src/app.js` | Ana ekran ve ayrıntı ekranı |
+| `src/weather.js` | Hava kaynağı, rüzgâr ve lodos uyarısı eşikleri (`LIMIT`) |
+| `src/app.js` | Ana ekran, gidiş/dönüş düğmesi ve ayrıntı ekranı |
 | `src/style.css`, `src/pwa.css` | Görünüm ve hareketler |
 
 Değişiklikten sonra:
@@ -23,7 +24,8 @@ Değişiklikten sonra:
 `docs/` üretilen çıktıdır, elle düzenlenmez. GitHub Pages `main` dalındaki `/docs` klasörünü yayınlar. Simgeler `node tools/build-artifact.js` (DEV=1 ile) ve ardından `node tools/make-icons.js` ile yenilenir.
 
 ## Sırada
-- Günün hava durumuna göre sahne (yağmur, kar, sis, bulut, rüzgâra göre dalga)
-- Lodos uyarısı (rüzgâr yönü ve hızı). Uyarı tahmindir, sefer iptali bilgisi yerine geçmez.
+- İskele çizimlerini gerçek fotoğraflara göre yenilemek (`src/piers.js`)
+
+Hava ve lodos uyarısı Open-Meteo tahminidir, sefer iptali bilgisi yerine geçmez.
 
 Yazı tipi: Fredoka, SIL Open Font License 1.1.

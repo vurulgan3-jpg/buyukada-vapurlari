@@ -24,7 +24,12 @@ body{background:var(--meta,#fff);color:var(--ink,#0b1f3d);font:500 16px/1.4 Fred
 #app{min-height:100%;display:flex;flex-direction:column}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 10px}
 h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
-#clock{font-size:19px;font-weight:600;background:var(--card);border-radius:99px;padding:5px 13px}
+.sub{font-size:14px;line-height:1.3;margin-top:3px;color:var(--soft)}#clock{font-weight:700;color:var(--ink)}
+#swap{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;min-height:48px;padding:0 18px 0 14px;background:#ffc21c;color:#0b1f3d;font-size:17px;box-shadow:inset 0 -4px 0 #d99400}
+#swap:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #d99400}#swap svg{transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}#swap.on svg{rotate:180deg}
+#alert{display:flex;align-items:center;gap:12px;background:#ffc21c;color:#0b1f3d;padding:9px 18px;font-size:14.500px;line-height:1.3;font-weight:600}#alert[hidden]{display:none}#alert svg{flex:none}
+#alert+#lanes{background:var(--meta)}#dalert{margin-top:16px;padding:11px 14px;border-radius:14px;background:#ffc21c;color:#0b1f3d!important;font-weight:600}#alert.strong,#dalert.strong{background:#c4212f;color:#fff!important}
+.foot a{color:inherit}
 #lanes{flex:1;display:grid;grid-auto-rows:minmax(180px,1fr)}
 .lane{position:relative;display:block;color:inherit;text-decoration:none;overflow:hidden;border-radius:26px 26px 0 0;margin-bottom:-24px;isolation:isolate;outline-offset:-5px}
 .lane:focus-visible{outline:4px solid #fff}
@@ -48,13 +53,13 @@ h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 .sea{left:0;right:0;bottom:0;height:calc(var(--b) + 46px*var(--k));background:linear-gradient(var(--sea1),var(--sea2))}
 .far{left:0;right:0;bottom:calc(var(--b) + 45px*var(--k));height:calc(44px*var(--k))}.far svg{width:100%;height:100%}.h1{fill:var(--farc)}.h2{fill:var(--nearc);opacity:.55}
 .sun,.moon{left:var(--sunx);width:calc(46px*var(--k));height:calc(46px*var(--k));border-radius:50%;bottom:calc(var(--b) + (34px + var(--suny)*1px)*var(--k))}
-.sun{background:#fff6cf;box-shadow:0 0 0 calc(9px*var(--k)) #fff6cf55,0 0 0 calc(20px*var(--k)) #fff6cf2e;opacity:calc(1 - var(--night))}
-.moon{background:none;box-shadow:inset calc(-8px*var(--k)) calc(-3px*var(--k)) 0 0 #fff2c9;rotate:-20deg;width:calc(30px*var(--k));height:calc(30px*var(--k));opacity:var(--night);bottom:calc(var(--b) + 64px*var(--k));left:52%}
-.stars{inset:74px 0 45%;opacity:var(--night);background:radial-gradient(circle,#fff 1px,#fff0 1.600px) 12px 20px/83px 61px,radial-gradient(circle,#ffffffb0 .8px,#fff0 1.400px) 40px 8px/57px 47px}
+.sun{background:#fff6cf;box-shadow:0 0 0 calc(9px*var(--k)) #fff6cf55,0 0 0 calc(20px*var(--k)) #fff6cf2e;opacity:calc((1 - var(--night))*var(--clear,1))}
+.moon{background:none;box-shadow:inset calc(-8px*var(--k)) calc(-3px*var(--k)) 0 0 #fff2c9;rotate:-20deg;width:calc(30px*var(--k));height:calc(30px*var(--k));opacity:calc(var(--night)*var(--clear,1));bottom:calc(var(--b) + 64px*var(--k));left:52%}
+.stars{inset:74px 0 45%;opacity:calc(var(--night)*var(--clear,1));background:radial-gradient(circle,#fff 1px,#fff0 1.600px) 12px 20px/83px 61px,radial-gradient(circle,#ffffffb0 .8px,#fff0 1.400px) 40px 8px/57px 47px}
 .cl{width:calc(70px*var(--k));opacity:calc(.85 - var(--night)*.7);bottom:calc(var(--b) + 84px*var(--k));left:0;animation:drift 90s linear infinite;will-change:transform}
 .cl.b{width:calc(44px*var(--k));bottom:calc(var(--b) + 68px*var(--k));animation-duration:130s;animation-delay:calc(-70s - var(--sd,0)*31s)}.cl.a{animation-delay:calc(-35s - var(--sd,0)*23s)}
-.wv{left:0;bottom:0;will-change:transform;animation:slide 7s linear infinite}
-.w1{bottom:var(--b);fill:var(--sea1);animation-duration:9s;animation-direction:reverse}.w2{bottom:calc(var(--b) - 14px*var(--k));fill:color-mix(in srgb,var(--sea1) 48%,var(--sea2))}.w3{fill:var(--sea2);animation-duration:5.500s;bottom:0}
+.wv{left:0;bottom:0;will-change:transform;animation:slide calc(7s*var(--gale,1)) linear infinite}
+.w1{bottom:var(--b);fill:var(--sea1);animation-duration:9s;animation-direction:reverse}.w2{bottom:calc(var(--b) - 14px*var(--k));fill:color-mix(in srgb,var(--sea1) 48%,var(--sea2))}.w3{fill:var(--sea2);animation-duration:calc(5.500s*var(--gale,1));bottom:0}
 .w2 path{stroke:var(--foam);stroke-width:1.200;stroke-opacity:.35}.w1 path{stroke:var(--foam);stroke-width:1.200;stroke-opacity:.5}.w3 path{stroke:var(--foam);stroke-width:1.400;stroke-opacity:.45}
 .w3 svg{height:calc(var(--b) + 13px*var(--k))}
 .pier{width:calc(112px*var(--k));bottom:calc(var(--b) + 8px*var(--k))}.pier.L{left:calc(-6px*var(--k))}.pier.R{right:calc(-6px*var(--k))}
@@ -79,7 +84,7 @@ h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 .glow{opacity:calc(var(--glow)*.4)}.tail{animation:tail 2.400s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}
 @keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(105vw)}}
 @keyframes slide{to{transform:translateX(calc(var(--p)*-1))}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(calc(-1.800px*var(--k))) rotate(.8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(calc(-.7deg*var(--rock,1)))}50%{transform:translateY(calc(-1.800px*var(--k)*var(--rock,1))) rotate(calc(.8deg*var(--rock,1)))}}
 @keyframes puff{0%{transform:scale(.3);opacity:0}15%{opacity:.8}100%{transform:translate(calc(-30px*var(--k)),calc(-20px*var(--k))) scale(1.900);opacity:0}}
 @keyframes walk{0%{transform:translateX(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(calc(62px*var(--k)));opacity:0}}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}
@@ -88,6 +93,21 @@ h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 @keyframes fly1{from{transform:translate(110vw,calc(82px*var(--k))) scaleX(-1)}50%{transform:translate(48vw,calc(82px*var(--k))) scaleX(-1)}to{transform:translate(-40px,calc(58px*var(--k))) scaleX(-1)}}
 @keyframes fly2{from{transform:translate(-40px,calc(60px*var(--k)))}60%{transform:translate(60vw,calc(74px*var(--k)))}to{transform:translate(110vw,calc(80px*var(--k)))}}
 @keyframes wavef{50%{transform:skewY(5deg) scaleX(.94)}}@keyframes tail{50%{transform:rotate(-24deg)}}@keyframes pulse{50%{transform:scale(1.06)}}
+/* dönüşte iskeleler ve ufuk aynalanır, yazılar düz kalır */
+.flip svg,.mir svg{transform:scaleX(-1)}.flip svg text{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(-1)}
+/* hava */
+.cl.c,.cl.d,.fall,.fog,.flash{display:none}
+.cl.c{width:calc(96px*var(--k));bottom:calc(var(--b) + 92px*var(--k));animation-duration:110s;animation-delay:-20s}.cl.d{width:calc(82px*var(--k));bottom:calc(var(--b) + 74px*var(--k));animation-duration:100s;animation-delay:-82s}
+:is(.wx-kapali,.wx-yagmur,.wx-kar,.wx-firtina,.wx-sis) :is(.cl.c,.cl.d){display:block}.wx-ruzgar .cl{animation-duration:38s}.wx-ruzgar .flag{animation-duration:.6s}.wx-ruzgar .wv path{stroke-width:2.600;stroke-opacity:.85}.wx-ruzgar .lane .wv.w3 path{stroke-opacity:.28}
+.wx-firtina .gl,.wx-yagmur.wx-p3 .gl,.wx-yagmur .g1,.wx-yagmur .g2,.wx-kar .g2{display:none}
+.fall{inset:-260px -180px;pointer-events:none;will-change:transform;z-index:4}
+:is(.wx-yagmur,.wx-firtina) .fall{display:block;rotate:var(--lean);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='%23e6f4ff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 8v15M47 30v18M78 2v13M30 66v17M66 78v15M8 98v13M85 58v12'/%3E%3C/g%3E%3C/svg%3E");opacity:.5;animation:fall .62s linear infinite}
+:is(.wx-yagmur,.wx-firtina) .f2{background-size:62px 82px;--ft:82px;opacity:.28;animation-duration:.8s}.wx-yagmur.wx-p1 .f1{display:none}.wx-yagmur.wx-p1 .f2{opacity:.5}
+.wx-kar .fall{display:block;rotate:calc(var(--lean)*.6);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14' cy='16' r='2.6'/%3E%3Ccircle cx='52' cy='40' r='1.900'/%3E%3Ccircle cx='79' cy='12' r='2.200'/%3E%3Ccircle cx='32' cy='76' r='2.900'/%3E%3Ccircle cx='70' cy='92' r='2.300'/%3E%3Ccircle cx='8' cy='104' r='1.800'/%3E%3C/g%3E%3C/svg%3E");opacity:.95;animation:fall 6s linear infinite}
+.wx-kar .f2{background-size:62px 82px;--ft:82px;opacity:.6;animation-duration:7.500s}
+.wx-sis .fog{display:block;inset:35% -30% 0;background:radial-gradient(ellipse 60% 42% at 30% 45%,#eef3f7d9,#eef3f700),radial-gradient(ellipse 55% 38% at 78% 60%,#eef3f7cc,#eef3f700);opacity:calc(.95 - var(--night)*.6);animation:mist 16s ease-in-out infinite alternate;z-index:3}
+.wx-firtina .flash{display:block;inset:0;background:#fff;opacity:0;animation:flash 11s linear infinite}.lane:nth-child(2) .flash{animation-delay:-3s}.lane:nth-child(3) .flash{animation-delay:-6s}.lane:nth-child(4) .flash{animation-delay:-8.500s}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(var(--ft,120px))}}@keyframes mist{from{transform:translateX(-7%)}to{transform:translateX(7%)}}@keyframes flash{0%,95%,97%,100%{opacity:0}96%{opacity:.45}98%{opacity:.3}}
 /* ayrıntı */
 #detail{position:fixed;inset:0;background:var(--meta);overflow-y:auto;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}#detail[hidden]{display:none}
 .det #app{visibility:hidden}.det #app *,.sleep *{animation-play-state:paused!important}
@@ -117,18 +137,21 @@ button{font:inherit;font-weight:600;cursor:pointer}
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 html{background:#0b2a5c;-webkit-text-size-adjust:100%}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #hint{margin-top:6px;color:var(--ink);font-size:15px}
-.app header{background:#0b2a5c;color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}.app #clock{background:#ffffff26}
+.app header{background:#0b2a5c;color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}.app .sub{color:#c3d3f0}.app #clock{color:#fff}
 .app #lanes{background:#0b2a5c}
 .app .top{top:calc(env(safe-area-inset-top,0px) + 8px)}.app #world{height:calc(clamp(270px,44vh,420px) + env(safe-area-inset-top,0px))}
 .app #detail::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b1f3d73;z-index:7}
 </style></head><body>
-<div id="app"><header><h1>Büyükada vapurları</h1><span id="clock"></span></header>
+<div id="app"><header><div><h1 id="h">Büyükada’ya</h1><p class="sub"><span id="clock"></span> <span id="wx"></span></p></div>
+<button id="swap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9H21L16 4M22 17H5L10 22"/></svg><span id="swapt">Dönüş</span></button></header>
+<div id="alert" role="status" hidden><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 9H18Q23 9 23 5.500T19 2M2 15H25Q28.500 15 28.500 18.500T25 22M2 21H14Q17 21 17 23.500"/></svg><p id="alertt"></p></div>
 <main id="lanes"></main>
-<footer class="foot"><span id="fresh"></span> Resmî uygulama değildir.<p id="hint" hidden></p></footer></div>
+<footer class="foot"><span id="fresh"></span> Resmî uygulama değildir. Hava: <a href="https://open-meteo.com/">Open-Meteo</a><p id="hint" hidden></p></footer></div>
 <section id="detail" hidden aria-label="Hat ayrıntısı">
  <div class="top"><div><h2 id="dp"></h2><p id="do"></p></div><button id="close" aria-label="Kapat"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
  <div id="world" tabindex="0" aria-label="Deniz yolculuğu sahnesi"><div class="scene"></div></div>
  <div class="body"><div class="now"><div><time id="dt"></time><p id="dc"></p></div><button id="play">Yolculuğu izle</button></div>
+ <p id="dalert" hidden></p>
  <div id="tabs"></div><ul id="grid"></ul><p id="info"></p><p>Kaynak: <a id="src" href="#"></a></p></div>
 </section>
 <script>
@@ -289,11 +312,51 @@ const LINES=[
   trips:line(T('06:20 08:00 09:00','h'),T('07:15 08:30 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:00 16:30 17:00 17:30 18:30 19:30 20:30','hcp')),
   note:'Yolculuk 25 dakika sürer. 06.20, 08.00 ve 09.00 seferleri hafta sonu ve tatillerde yapılmaz.',src:'https://prenstur.net/',srcName:'Prenstur, 2026-2027 kış tarifesi'}];
 
+// Büyükada'dan dönüş. Anakaraya varmayan seferler bilerek yok:
+// Mavi Marmara 22:35 (yalnız Heybeliada), Şehir Hatları 08:20, 08:50, 11:35 ve Kabataş hattının Bostancı'ya uğramayanları.
+const BACK={
+ 'bostanci-mavi-marmara':{dur:35,approx:1,
+  trips:line(T('07:25','hc'),T('08:00 08:50 12:20 16:15 17:25 18:15 19:20 20:35 21:50','hcp'),T('06:20 09:35 11:05 13:05 14:05 15:20','hcp','Heybeli',45)),
+  note:'Doğrudan seferler yaklaşık 35, Heybeliada’ya uğrayanlar yaklaşık 45 dakika sürer. 07.25 seferi pazar ve resmî tatillerde yapılmaz. 22.35 seferi yalnızca Heybeliada’ya gittiği için burada yok.',src:'https://mavimarmara.net/tarifeler/buyukada-bostanci/'},
+ 'bostanci-sehir-hatlari':{dur:35,
+  trips:line(T('06:45','hc','Heybeli',45),T('07:05','p','Heybeli',40),T('08:30','hc'),T('09:15','p'),T('10:00','hc','3 ada',70),T('10:40','p','3 ada',70),T('03:10 05:55 12:50 16:20 17:45 18:15 22:55 23:30','hcp'),T('00:35 19:10','hcp','3 ada',70)),
+  note:'Doğrudan seferler 35 dakika sürer. “3 ada” yazanlar Heybeliada, Burgazada ve Kınalıada’ya uğrar, Bostancı’ya 70 dakikada varır. 08.30 (pazar 09.15), 12.50, 18.15 ve 23.30 seferlerini Kabataş hattının gemileri yapar. 00.30 ile 05.30 arasında ücret iki katıdır.'},
+ 'maltepe-sehir-hatlari':{dur:20,
+  trips:line(T('07:40 08:45','hc'),T('09:30 10:55 11:15 13:00 14:45 16:25 17:20 17:55 18:40 19:30 20:00 21:00 21:35','hcp')),
+  note:'Yolculuk 20 dakika sürer. 07.40 ve 08.45 seferleri pazar ve resmî tatillerde yapılmaz.'},
+ 'kartal-prenstur':{dur:30,
+  trips:line(T('07:15 08:55 09:55','h','',25),T('08:15','hcp','',25),T('09:25 10:25 11:25 12:25 13:25 14:25 15:25 16:25 17:00 17:30 18:00 18:25 19:25 20:25 21:25','hcp')),
+  note:'Yolculuk 25 ile 30 dakika arasında sürer. 07.15, 08.55 ve 09.55 seferleri hafta sonu ve tatillerde yapılmaz.'}};
+const FROM_TO={'Bostancı':['Bostancı’dan','Bostancı’ya'],'Maltepe':['Maltepe’den','Maltepe’ye'],'Kartal':['Kartal’dan','Kartal’a']};
+// Hattın seçili yöndeki hâli
+const view=(L,back)=>back?{...L,approx:0,...BACK[L.id],from:L.to,to:L.from,back:1,title:FROM_TO[L.pier][1],full:'Büyükada → '+L.pier}:{...L,title:FROM_TO[L.pier][0],full:L.pier+' → Büyükada'};
+
 // Kurum temaları: [gündüz, alacakaranlık, gece]
 const OPS={
  mm:{name:'Mavi Marmara',sky1:['#0b62d6','#2f4fb8','#071a4a'],sky2:['#a5e4ff','#ffb99a','#2a5cb4'],far:['#7fb8e6','#8f7cc0','#173a80'],near:['#4d8fcf','#5e5aa8','#10295f'],sea1:['#2aa9ec','#4a78c9','#16428f'],sea2:['#075bb8','#2a3f94','#081c4d'],foam:['#d9f5ff','#ffd9c4','#6fa4ea']},
  sh:{name:'Şehir Hatları',sky1:['#ffc41f','#ff9f2e','#1d1a4a'],sky2:['#fff3c2','#ffd9a0','#d9823a'],far:['#f0b45e','#d97b4e','#4a2f5e'],near:['#c98a45','#a3533f','#2f2148'],sea1:['#2f7fb5','#5a6fa3','#35407f'],sea2:['#12406f','#2b3568','#10163c'],foam:['#e8f6ff','#ffe2b8','#ffc878']},
  pt:{name:'Prenstur',sky1:['#067f95','#0b7488','#04303f'],sky2:['#cdf8ee','#ffd9a3','#1f8a8f'],far:['#8ed8c0','#c79c86','#14616a'],near:['#4fae9c','#8a7a80','#0f4a55'],sea1:['#2cc2ae','#3f94a0','#136a72'],sea2:['#06706f','#1d4f68','#062c3c'],foam:['#e6fff6','#ffe3c2','#7fe0cf']}};
+
+// ---- Hava: Open-Meteo, Büyükada açıkları (konum sabit, kullanıcının konumu gönderilmez) ----
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=40.89&longitude=29.11&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&forecast_days=2&timezone=Europe%2FIstanbul&wind_speed_unit=kmh';
+// Uyarı eşikleri (km/sa). Lodos adaları daha çok etkilediği için eşiği daha düşük.
+const LIMIT={lodos:{w:28,g:45},other:{w:39,g:60},strong:{w:40,g:62}};
+const WINDS=['yıldız','poyraz','gün doğusu','keşişleme','kıble','lodos','gün batısı','karayel'];
+const windName=d=>WINDS[Math.round((((d%360)+360)%360)/45)%8];
+const wxKind=c=>c>=95?['firtina',3]:c==85||c==86||(c>=71&&c<=77)?['kar',c==75||c==86?3:c==73?2:1]:c>=51?['yagmur',[65,67,82].includes(c)?3:[63,81,66].includes(c)?2:1]:c>=45?['sis',2]:c==3?['kapali',0]:c==2?['parcali',0]:['acik',0];
+const WXTXT={acik:'açık',parcali:'parçalı bulutlu',kapali:'kapalı',sis:'sisli',yagmur:'yağmurlu',kar:'karlı',firtina:'şimşekli'};
+const cap=s=>s[0].toLocaleUpperCase('tr')+s.slice(1);
+// Önümüzdeki 12 saatte kuvvetli rüzgâr var mı?
+function windAlert(h,now){
+ const rows=h.time.map((t,i)=>({t:Date.parse(t+':00+03:00'),w:h.wind_speed_10m[i],d:h.wind_direction_10m[i],g:h.wind_gusts_10m[i]})).filter(x=>x.t>now-36e5&&x.t<=now+12*36e5&&x.w!=null&&x.d!=null);
+ const hit=x=>{const l=LIMIT[windName(x.d)=='lodos'?'lodos':'other'];return x.w>=l.w||x.g>=l.g};
+ const s=rows.findIndex(hit);if(s<0)return null;let e=s;while(e+1<rows.length&&(hit(rows[e+1])||(rows[e+2]&&hit(rows[e+2]))))e++;
+ const span=rows.slice(s,e+1),name=span.some(x=>hit(x)&&windName(x.d)=='lodos')?'lodos':windName(span.reduce((a,b)=>b.w>a.w?b:a).d);
+ return{name,from:rows[s].t,to:rows[e].t+36e5,on:rows[s].t<=now,open:e==rows.length-1,gust:Math.round(Math.max(...span.map(x=>x.g||x.w))),strong:span.some(x=>x.w>=LIMIT.strong.w||x.g>=LIMIT.strong.g)}}
+function readWx(j,now){const c=j.current,[kind,power]=wxKind(c.weather_code);
+ return{kind,power,temp:Math.round(c.temperature_2m),wind:Math.round(c.wind_speed_10m),dir:c.wind_direction_10m,gust:c.wind_gusts_10m,
+  grey:{acik:0,parcali:.08,kapali:.5,sis:.6,yagmur:.6,kar:.5,firtina:.8}[kind],sea:c.wind_speed_10m>=39?2.1:c.wind_speed_10m>=28?1.65:c.wind_speed_10m>=18?1.25:1,alert:windAlert(j.hourly,now)}}
+let WX=null;
 
 // ---- Zaman (İstanbul, UTC+3 sabit) ----
 const H3=108e5,DAY=864e5,MIN=6e4;
@@ -318,33 +381,34 @@ const phase=t=>{const s=sunAlt(t);return{...s,n:clamp((-s.alt-2)/5),d:clamp((12-
 function paint(t){
  const p=phase(t),R=document.documentElement.style;
  for(const h of REG)R.setProperty('--c'+h.slice(1),mix(mix(h,'#ff9a5c',p.d*(1-p.n)*.14),'#1b2a5c',p.n*.5));
+ const gr=WX?WX.grey:0,fog=(h,a)=>gr?mix(h,p.n>.5?'#1d2738':'#8f9dad',gr*a):h;
  const set=(k,a)=>R.setProperty(k,tri(a,p));
  set('--win',['#8fd3f0','#ffd08a','#ffd166']);set('--win2',['#6db9e0','#ffb45e','#ffb03b']);set('--lamp',['#fff3c4','#ffe08a','#fff0a8']);
  R.setProperty('--night',p.n);R.setProperty('--glow',clamp(p.n+p.d*.4));
- for(const [k,o] of Object.entries(OPS)){for(const v of['sky1','sky2','far','near','sea1','sea2','foam'])R.setProperty(`--${k}-${v}`,tri(o[v],p));
-  const top=tri(o.sky1,p);R.setProperty(`--${k}-ink`,lum(top)>.3?'#0b1f3d':'#ffffff')}
+ for(const [k,o] of Object.entries(OPS)){for(const v of['sky1','sky2','far','near','sea1','sea2','foam'])R.setProperty(`--${k}-${v}`,fog(tri(o[v],p),{sky1:.3,sky2:.85,far:.7,near:.6,sea1:.6,sea2:.4,foam:0}[v]));
+  const top=fog(tri(o.sky1,p),.3);R.setProperty(`--${k}-ink`,lum(top)>.3?'#0b1f3d':'#ffffff')}
  const day=clamp((p.h-6.5)/11.5);R.setProperty('--sunx',(p.alt>-4?day*46+27:62)+'%');R.setProperty('--suny',clamp(p.alt/45)*30-(p.alt<0?-p.alt*3:0)+'');
- document.body.classList.toggle('isnight',p.n>.5);R.setProperty('--meta',tri(['#ffffff','#fff1dc','#0c1838'],p));R.setProperty('--ink',p.n>.5?'#ffffff':'#0b1f3d');R.setProperty('--soft',p.n>.5?'#b9c7e6':'#4a5d7c');
+ document.body.classList.toggle('isnight',p.n>.5);R.setProperty('--cloud',mix('#ffffff','#7d8a9b',gr*.75));R.setProperty('--cloud2',mix('#cfe0f2','#5f6c7d',gr*.75));R.setProperty('--clear',Math.max(0,1-gr*1.7));R.setProperty('--meta',tri(['#ffffff','#fff1dc','#0c1838'],p));R.setProperty('--ink',p.n>.5?'#ffffff':'#0b1f3d');R.setProperty('--soft',p.n>.5?'#b9c7e6':'#4a5d7c');
  R.setProperty('--card',p.n>.5?'#1a2a55':'#eaf1fa');
  document.querySelector('meta[name=theme-color]').content=p.n>.5?'#0c1838':'#ffffff';
 }
 
 // ---- Sahne ----
-const wave=(W,H,amp,per)=>{let d=`M0 ${amp}`;for(let x=0;x<W;x+=per)d+=`q${per/4} ${-amp*2} ${per/2} 0t${per/2} 0`;return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}V${H}H0Z"/></svg>`};
+const wave=(W,H,amp,per)=>{amp*=WX?WX.sea:1;let d=`M0 ${amp}`;for(let x=0;x<W;x+=per)d+=`q${per/4} ${-amp*2} ${per/2} 0t${per/2} 0`;return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}V${H}H0Z"/></svg>`};
 const gull=`<svg viewBox="0 0 60 44"><g class="wb"><path d="M28 22Q22 6 2 6Q14 12 20 25Z" fill="${c('#b7c6d8')}"/><path d="M2 6q7 .6 11 3l-3 3Q6 8 2 6Z" fill="${c('#2b3546')}"/></g><path d="M10 25Q24 16 40 19Q44 14.500 49 17Q52 18.500 51.500 21Q46 31 30 30Q18 30 4 28.500Q5 26 10 25Z" fill="${c('#ffffff')}"/><path d="M10 27Q30 30 47 25Q41 31 30 30Q18 30 4 28.500Z" fill="${c('#cfdbe8')}"/><path d="M51 18.300L58 21Q55 22.600 51.300 21.600Z" fill="${c('#ff9d1f')}"/><circle cx="48" cy="19" r="1.100" fill="#14263f"/><g class="wf"><path d="M36 21Q32 3 10-1Q20 9 24 25Z" fill="${c('#e9f0f7')}"/><path d="M10-1q8 1.600 12 4.600l-4 3Q14 2 10-1Z" fill="${c('#2b3546')}"/></g></svg>`;
-const cloud=`<svg viewBox="0 0 120 44"><path d="M14 42Q0 42 2 31Q4 22 15 23Q17 9 33 10Q42-2 58 4Q70 7 72 17Q84 10 94 19Q99 25 97 29Q116 27 117 37Q116 42 108 42Z" fill="#fff"/><path d="M14 42Q0 42 2 31Q20 40 46 34Q74 42 97 29Q116 27 117 37Q116 42 108 42Z" fill="#cfe0f2" opacity=".6"/></svg>`;
+const cloud=`<svg viewBox="0 0 120 44"><path d="M14 42Q0 42 2 31Q4 22 15 23Q17 9 33 10Q42-2 58 4Q70 7 72 17Q84 10 94 19Q99 25 97 29Q116 27 117 37Q116 42 108 42Z" fill="var(--cloud)"/><path d="M14 42Q0 42 2 31Q20 40 46 34Q74 42 97 29Q116 27 117 37Q116 42 108 42Z" fill="var(--cloud2)" opacity=".7"/></svg>`;
 const farHills=`<svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="h1" d="M150 60Q200 44 232 40Q262 20 288 24Q310 40 326 38Q346 14 366 16Q390 26 400 34V60Z"/><path class="h2" d="M0 60V44h10V34h9v-6h8v10h10v-12h11v14h8V30h3l1.500-12 1.500 12h3v12h9V34h12v8h10v-6h9v10h12v-7h9v9h14v4h18v6h20v4Z"/></svg>`;
 const ease=p=>p<=0?0:p>=1?1:p<.08?p*p*6.25*.9+p*.1*.5:p; // iskeleden ağırca kopuş
 function makeScene(host,L,k){
  const o=L.op,Wd=3200,wv=(cls,h,a,p)=>`<div class="wv ${cls}" style="--p:${p*k}px">${wave(Wd*Math.max(1,k*.7),h*k,a*k,p*k)}</div>`;
  host.className='scene op-'+o;host.style.setProperty('--k',k);
  host.innerHTML=`<i class="stars"></i><i class="sun"></i><i class="moon"></i>
- <div class="cl a">${cloud}</div><div class="cl b">${cloud}</div>
- <div class="far">${farHills}</div><div class="sea"></div>${wv('w1',50,1.6,46)}
- <div class="pier L">${PIERS[L.from]}</div><div class="pier R">${PIERS[L.to]}</div>
+ <div class="cl a">${cloud}</div><div class="cl b">${cloud}</div><div class="cl c">${cloud}</div><div class="cl d">${cloud}</div><i class="flash"></i>
+ <div class="far${L.back?" mir":""}">${farHills}</div><div class="sea"></div>${wv('w1',50,1.6,46)}
+ <div class="pier L${L.back?" flip":""}">${PIERS[L.from]}</div><div class="pier R${L.back?" flip":""}">${PIERS[L.to]}</div>
  <div class="walk">${rep(3,i=>`<svg viewBox="-5 -4 10 14" style="--i:${i}">${heads(0,0,1,0)}</svg>`)}</div>
  ${wv('w2',34,2,64)}<div class="ships"></div>${wv('w3',21,2.4,88)}
- <div class="gulls">${rep(3,i=>`<div class="gl g${i}"><div>${gull}</div></div>`)}</div>`;
+ <div class="gulls">${rep(3,i=>`<div class="gl g${i}"><div>${gull}</div></div>`)}</div><i class="fog"></i><i class="fall f1"></i><i class="fall f2"></i>`;
  const box=host.querySelector('.ships'),els=new Map();
  return {host,draw(list,boarding){
   const w=host.clientWidth,sw=98*k,x0=58*k,x1=w-68*k-sw;const seen=new Set();
@@ -368,31 +432,57 @@ const dayWord=(t,n)=>{const d=Math.round((day0(t)-day0(n))/DAY);return d==0?'':d
 
 const $=s=>document.querySelector(s);
 const main=$('#lanes');
+// Yön: son seçim 6 saat hatırlanır, sonra yeniden adaya gidiş açılır
+let back=false;try{const s=JSON.parse(localStorage.yon||'0');back=!!(s&&s.back&&Date.now()-s.t<216e5)}catch{}
 const K=()=>innerWidth>=900?clamp(Math.min(innerWidth/2/390,main.clientHeight/2/200),1,2):clamp(Math.min(innerWidth/390,main.clientHeight/LINES.length/182),.9,1.35);
 const lanes=LINES.map((L,i)=>{const a=document.createElement('a');a.style.setProperty('--sd',i);a.className='lane op-'+L.op;a.href='#'+L.id;
- a.innerHTML=`<div class="scene"></div><div class="txt"><h2>${L.pier}</h2><p class="op"></p><time></time><p class="in"></p></div><p class="nx"></p>`;main.append(a);return{L,a,q:s=>a.querySelector(s)}});
+ a.innerHTML=`<div class="scene"></div><div class="txt"><h2></h2><p class="op"></p><time></time><p class="in"></p></div><p class="nx"></p>`;main.append(a);return{base:L,L:view(L,back),a,q:s=>a.querySelector(s)}});
 let k0=0;
-function build(){const k=+K().toFixed(2);if(k===k0)return;k0=k;for(const l of lanes)l.sc=makeScene(l.a.firstElementChild,l.L,k)}
+function build(force){const k=+K().toFixed(2);if(k===k0&&!force)return;k0=k;for(const l of lanes)l.sc=makeScene(l.a.firstElementChild,l.L,k)}
 const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 let order='';
 function tick(){
- const t=now();put($('#clock'),hm(t));
+ const t=now();put($('#clock'),hm(t));tickAlert(t);
  if(cur){drawDetail(t);return}
  const st=lanes.map(l=>({l,s:stateOf(l.L,t)}));
  for(const{l,s}of st){const n=s.next[0];l.sc.draw(s.ships,s.boarding);if(!n)continue;
   put(l.q('time'),hm(n.t));const dw=dayWord(n.t,t);put(l.q('.in'),dw&&n.t-t>6*60*MIN?`${dw} ilk sefer`:gap(n.t-t));l.a.classList.toggle('soon',n.t-t<10*MIN);
   put(l.q('.op'),OPS[l.L.op].name+(n.via?` · ${n.via=="3 ada"?"3 adaya uğrar":"Heybeli’ye uğrar"}`:''));
   put(l.q('.nx'),'Sonra '+s.next.slice(1,4).map(x=>hm(x.t)).join('   '));
-  l.a.setAttribute('aria-label',`${l.L.pier} iskelesi, ${OPS[l.L.op].name}, sıradaki kalkış ${hm(n.t)}`)}
+  l.a.setAttribute('aria-label',`${l.L.full}, ${OPS[l.L.op].name}, sıradaki kalkış ${hm(n.t)}`)}
  st.sort((a,b)=>(a.s.next[0]?.t??9e15)-(b.s.next[0]?.t??9e15));const o=st.map(x=>x.l.L.id).join();
  if(o!==order){const first=!order,old=new Map(lanes.map(l=>[l,l.a.getBoundingClientRect()]));order=o;
   st.forEach((x,i)=>x.l.a.style.order=i);
   if(!first&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const l of lanes){const a=old.get(l),b=l.a.getBoundingClientRect();if(a.top-b.top||a.left-b.left)l.a.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.2,.4,1)'})}}
 }
+// ---- Gidiş / dönüş düğmesi ----
+function paintDir(){put($('#h'),back?'Büyükada’dan':'Büyükada’ya');put($('#swapt'),back?'Gidiş':'Dönüş');$('#swap').setAttribute('aria-label',back?'Büyükada’ya gidiş seferlerini göster':'Büyükada’dan dönüş seferlerini göster');
+ $('#swap').classList.toggle('on',back);for(const l of lanes)put(l.q('h2'),l.L.title)}
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#swap').onclick=()=>{back=!back;try{localStorage.yon=JSON.stringify({back,t:Date.now()})}catch{}
+ for(const l of lanes)l.L=view(l.base,back);order='';paintDir();build(true);tick();
+ if(!calm())for(const l of lanes){const d=+l.a.style.order*70,x=back?-1:1;l.a.querySelector('.scene').animate([{transform:`translateX(${x*100}%)`},{transform:'none'}],{duration:620,delay:d,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'});l.q('.txt').animate([{opacity:0,transform:`translateX(${x*26}px)`},{opacity:1,transform:'none'}],{duration:420,delay:d+160,easing:'ease-out',fill:'backwards'})}};
+// ---- Hava ----
+let wxJson=null,wxAt=0,wxBusy=false;
+function useWx(j,t){let w;try{w=readWx(j,now())}catch{return}const sea=WX&&WX.sea;wxJson=j;wxAt=t;WX=w;
+ const B=document.body;for(const x of[...B.classList])if(x.startsWith('wx-'))B.classList.remove(x);
+ B.classList.add('wx-'+w.kind,'wx-p'+w.power);if(w.wind>=28||w.gust>=45)B.classList.add('wx-ruzgar');
+ const east=w.dir>=180,R=document.documentElement.style;R.setProperty('--lean',(east?-1:1)*Math.min(38,4+w.wind*.7)+'deg');R.setProperty('--gale',Math.max(.45,1-w.wind/80));R.setProperty('--rock',Math.min(3.2,.8+w.wind/18));
+ put($('#wx'),`${w.temp}°, ${WXTXT[w.kind]} · ${windName(w.dir)} ${w.wind} km/sa`);
+ paint(now());if(w.sea!==(sea||1)){build(true);if(cur&&!play)dsc=makeScene($('#world .scene'),cur,+dsc.host.style.getPropertyValue('--k'))}tick()}
+function noWx(){if(WX&&Date.now()-wxAt>3*36e5){WX=null;put($('#wx'),'');for(const x of[...document.body.classList])if(x.startsWith('wx-'))document.body.classList.remove(x);build(true);paint(now())}}
+async function loadWx(){noWx();if(wxBusy||Date.now()-wxAt<9e5)return;wxBusy=true;
+ try{const r=await fetch(WX_URL);if(!r.ok)throw 0;const j=await r.json();useWx(j,Date.now());localStorage.hava=JSON.stringify({t:wxAt,j})}
+ catch{if(!wxJson)try{const s=JSON.parse(localStorage.hava);if(Date.now()-s.t<3*36e5)useWx(s.j,s.t)}catch{}}
+ wxBusy=false}
+function tickAlert(t){const a=wxJson&&WX?windAlert(wxJson.hourly,t):null,e=$('#alert');e.hidden=$('#dalert').hidden=!a;if(!a)return;
+ const when=!a.on?`saat ${hm(a.from)} ile ${hm(a.to)} arasında bekleniyor`:a.open?'önümüzdeki 12 saat sürebilir':`${hm(a.to)} saatine kadar sürebilir`;
+ const tx=`${a.strong?'Kuvvetli '+a.name:cap(a.name)} ${when}, hamlesi ${a.gust} km/sa. ${a.strong?'Seferler iptal olabilir, çıkmadan işletmeyi ara.':'Seferler aksayabilir.'}`;
+ e.classList.toggle('strong',a.strong);$('#dalert').classList.toggle('strong',a.strong);put($('#alertt'),tx);put($('#dalert'),tx)}
 // ---- Hat ayrıntısı ----
 let cur=null,dsc=null,tab='h',play=0;const TABS=[['h','Hafta içi'],['c','Cumartesi'],['p','Pazar ve tatil']];
-function open(L){cur=L;document.body.classList.add('det');const d=$('#detail');d.hidden=false;d.className='op-'+L.op;
- $('#dp').textContent=L.pier+' → Büyükada';$('#do').textContent=OPS[L.op].name;tab=dayType(day0(now()));
+function open(B){const L=cur=view(B,back);document.body.classList.add('det');const d=$('#detail');d.hidden=false;d.className='op-'+L.op;
+ $('#dp').textContent=L.full;$('#do').textContent=OPS[L.op].name;tab=dayType(day0(now()));
  dsc=makeScene($('#world .scene'),L,Math.min(2.1,Math.max(1.6,$('#world').clientHeight/165)));
  $('#info').textContent=L.note;$('#src').href=L.src;$('#src').textContent=L.srcName;play=0;tabs();drawDetail(now(),true);d.scrollTop=0;$('#close').focus({preventScroll:true})}
 function shut(){if(!cur)return;cur=null;play=0;document.body.classList.remove('det');$('#detail').hidden=true;$('#world .scene').innerHTML='';dsc=null;tick()}
@@ -411,12 +501,13 @@ function replay(){if(!dsc)return;const id=play=performance.now();const T=11000;l
 $('#tabs').onclick=e=>{const k=e.target.dataset.k;if(k){tab=k;tabs();$('#tab-'+k).focus()}};
 $('#play').onclick=replay;$('#close').onclick=()=>{if(history.length>1&&opened)history.back();else{location.hash='';route()}};
 let opened=false;
-function route(){const L=LINES.find(l=>'#'+l.id===location.hash);if(L){if(cur!==L)open(L)}else shut()}
+function route(){const L=LINES.find(l=>'#'+l.id===location.hash);if(L){if(!cur||cur.id!==L.id)open(L)}else shut()}
 main.addEventListener('click',()=>opened=true);addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)$('#close').click()});
 addEventListener('resize',()=>{build();tick()});
 const stale=iso(now())>VALID_TO||now()-Date.parse(CHECKED)>75*DAY;$('#fresh').textContent=stale?'Bu saatler 23 Aralık 2026 tarihli, eskimiş olabilir. Yola çıkmadan işletmeden doğrula.':'Kış tarifesi, 23 Aralık 2026.';
-build();paint(now());tick();route();
-setInterval(tick,1000);setInterval(()=>paint(now()),30000);document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('sleep',document.hidden);if(!document.hidden){paint(now());tick()}});
+paintDir();build();paint(now());tick();route();
+loadWx();setInterval(loadWx,6e5);
+setInterval(tick,1000);setInterval(()=>paint(now()),30000);document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('sleep',document.hidden);if(!document.hidden){paint(now());tick();loadWx()}});
 
 // ---- Ana ekran sürümü ----
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

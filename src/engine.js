@@ -21,33 +21,34 @@ const phase=t=>{const s=sunAlt(t);return{...s,n:clamp((-s.alt-2)/5),d:clamp((12-
 function paint(t){
  const p=phase(t),R=document.documentElement.style;
  for(const h of REG)R.setProperty('--c'+h.slice(1),mix(mix(h,'#ff9a5c',p.d*(1-p.n)*.14),'#1b2a5c',p.n*.5));
+ const gr=WX?WX.grey:0,fog=(h,a)=>gr?mix(h,p.n>.5?'#1d2738':'#8f9dad',gr*a):h;
  const set=(k,a)=>R.setProperty(k,tri(a,p));
  set('--win',['#8fd3f0','#ffd08a','#ffd166']);set('--win2',['#6db9e0','#ffb45e','#ffb03b']);set('--lamp',['#fff3c4','#ffe08a','#fff0a8']);
  R.setProperty('--night',p.n);R.setProperty('--glow',clamp(p.n+p.d*.4));
- for(const [k,o] of Object.entries(OPS)){for(const v of['sky1','sky2','far','near','sea1','sea2','foam'])R.setProperty(`--${k}-${v}`,tri(o[v],p));
-  const top=tri(o.sky1,p);R.setProperty(`--${k}-ink`,lum(top)>.3?'#0b1f3d':'#ffffff')}
+ for(const [k,o] of Object.entries(OPS)){for(const v of['sky1','sky2','far','near','sea1','sea2','foam'])R.setProperty(`--${k}-${v}`,fog(tri(o[v],p),{sky1:.3,sky2:.85,far:.7,near:.6,sea1:.6,sea2:.4,foam:0}[v]));
+  const top=fog(tri(o.sky1,p),.3);R.setProperty(`--${k}-ink`,lum(top)>.3?'#0b1f3d':'#ffffff')}
  const day=clamp((p.h-6.5)/11.5);R.setProperty('--sunx',(p.alt>-4?day*46+27:62)+'%');R.setProperty('--suny',clamp(p.alt/45)*30-(p.alt<0?-p.alt*3:0)+'');
- document.body.classList.toggle('isnight',p.n>.5);R.setProperty('--meta',tri(['#ffffff','#fff1dc','#0c1838'],p));R.setProperty('--ink',p.n>.5?'#ffffff':'#0b1f3d');R.setProperty('--soft',p.n>.5?'#b9c7e6':'#4a5d7c');
+ document.body.classList.toggle('isnight',p.n>.5);R.setProperty('--cloud',mix('#ffffff','#7d8a9b',gr*.75));R.setProperty('--cloud2',mix('#cfe0f2','#5f6c7d',gr*.75));R.setProperty('--clear',Math.max(0,1-gr*1.7));R.setProperty('--meta',tri(['#ffffff','#fff1dc','#0c1838'],p));R.setProperty('--ink',p.n>.5?'#ffffff':'#0b1f3d');R.setProperty('--soft',p.n>.5?'#b9c7e6':'#4a5d7c');
  R.setProperty('--card',p.n>.5?'#1a2a55':'#eaf1fa');
  document.querySelector('meta[name=theme-color]').content=p.n>.5?'#0c1838':'#ffffff';
 }
 
 // ---- Sahne ----
-const wave=(W,H,amp,per)=>{let d=`M0 ${amp}`;for(let x=0;x<W;x+=per)d+=`q${per/4} ${-amp*2} ${per/2} 0t${per/2} 0`;return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}V${H}H0Z"/></svg>`};
+const wave=(W,H,amp,per)=>{amp*=WX?WX.sea:1;let d=`M0 ${amp}`;for(let x=0;x<W;x+=per)d+=`q${per/4} ${-amp*2} ${per/2} 0t${per/2} 0`;return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}V${H}H0Z"/></svg>`};
 const gull=`<svg viewBox="0 0 60 44"><g class="wb"><path d="M28 22Q22 6 2 6Q14 12 20 25Z" fill="${c('#b7c6d8')}"/><path d="M2 6q7 .6 11 3l-3 3Q6 8 2 6Z" fill="${c('#2b3546')}"/></g><path d="M10 25Q24 16 40 19Q44 14.500 49 17Q52 18.500 51.500 21Q46 31 30 30Q18 30 4 28.500Q5 26 10 25Z" fill="${c('#ffffff')}"/><path d="M10 27Q30 30 47 25Q41 31 30 30Q18 30 4 28.500Z" fill="${c('#cfdbe8')}"/><path d="M51 18.300L58 21Q55 22.600 51.300 21.600Z" fill="${c('#ff9d1f')}"/><circle cx="48" cy="19" r="1.100" fill="#14263f"/><g class="wf"><path d="M36 21Q32 3 10-1Q20 9 24 25Z" fill="${c('#e9f0f7')}"/><path d="M10-1q8 1.600 12 4.600l-4 3Q14 2 10-1Z" fill="${c('#2b3546')}"/></g></svg>`;
-const cloud=`<svg viewBox="0 0 120 44"><path d="M14 42Q0 42 2 31Q4 22 15 23Q17 9 33 10Q42-2 58 4Q70 7 72 17Q84 10 94 19Q99 25 97 29Q116 27 117 37Q116 42 108 42Z" fill="#fff"/><path d="M14 42Q0 42 2 31Q20 40 46 34Q74 42 97 29Q116 27 117 37Q116 42 108 42Z" fill="#cfe0f2" opacity=".6"/></svg>`;
+const cloud=`<svg viewBox="0 0 120 44"><path d="M14 42Q0 42 2 31Q4 22 15 23Q17 9 33 10Q42-2 58 4Q70 7 72 17Q84 10 94 19Q99 25 97 29Q116 27 117 37Q116 42 108 42Z" fill="var(--cloud)"/><path d="M14 42Q0 42 2 31Q20 40 46 34Q74 42 97 29Q116 27 117 37Q116 42 108 42Z" fill="var(--cloud2)" opacity=".7"/></svg>`;
 const farHills=`<svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="h1" d="M150 60Q200 44 232 40Q262 20 288 24Q310 40 326 38Q346 14 366 16Q390 26 400 34V60Z"/><path class="h2" d="M0 60V44h10V34h9v-6h8v10h10v-12h11v14h8V30h3l1.500-12 1.500 12h3v12h9V34h12v8h10v-6h9v10h12v-7h9v9h14v4h18v6h20v4Z"/></svg>`;
 const ease=p=>p<=0?0:p>=1?1:p<.08?p*p*6.25*.9+p*.1*.5:p; // iskeleden ağırca kopuş
 function makeScene(host,L,k){
  const o=L.op,Wd=3200,wv=(cls,h,a,p)=>`<div class="wv ${cls}" style="--p:${p*k}px">${wave(Wd*Math.max(1,k*.7),h*k,a*k,p*k)}</div>`;
  host.className='scene op-'+o;host.style.setProperty('--k',k);
  host.innerHTML=`<i class="stars"></i><i class="sun"></i><i class="moon"></i>
- <div class="cl a">${cloud}</div><div class="cl b">${cloud}</div>
- <div class="far">${farHills}</div><div class="sea"></div>${wv('w1',50,1.6,46)}
- <div class="pier L">${PIERS[L.from]}</div><div class="pier R">${PIERS[L.to]}</div>
+ <div class="cl a">${cloud}</div><div class="cl b">${cloud}</div><div class="cl c">${cloud}</div><div class="cl d">${cloud}</div><i class="flash"></i>
+ <div class="far${L.back?" mir":""}">${farHills}</div><div class="sea"></div>${wv('w1',50,1.6,46)}
+ <div class="pier L${L.back?" flip":""}">${PIERS[L.from]}</div><div class="pier R${L.back?" flip":""}">${PIERS[L.to]}</div>
  <div class="walk">${rep(3,i=>`<svg viewBox="-5 -4 10 14" style="--i:${i}">${heads(0,0,1,0)}</svg>`)}</div>
  ${wv('w2',34,2,64)}<div class="ships"></div>${wv('w3',21,2.4,88)}
- <div class="gulls">${rep(3,i=>`<div class="gl g${i}"><div>${gull}</div></div>`)}</div>`;
+ <div class="gulls">${rep(3,i=>`<div class="gl g${i}"><div>${gull}</div></div>`)}</div><i class="fog"></i><i class="fall f1"></i><i class="fall f2"></i>`;
  const box=host.querySelector('.ships'),els=new Map();
  return {host,draw(list,boarding){
   const w=host.clientWidth,sw=98*k,x0=58*k,x1=w-68*k-sw;const seen=new Set();

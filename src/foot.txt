@@ -1,1 +1,1 @@
-<span id="fresh"></span> Resmî uygulama değildir.
+<span id="fresh"></span> Resmî uygulama değildir. Hava: <a href="https://open-meteo.com/">Open-Meteo</a>
