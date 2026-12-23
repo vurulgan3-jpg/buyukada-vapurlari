@@ -14,7 +14,7 @@ h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 #lanes{flex:1;display:grid;grid-auto-rows:minmax(180px,1fr)}
 .lane{position:relative;display:block;color:inherit;text-decoration:none;overflow:hidden;border-radius:26px 26px 0 0;margin-bottom:-24px;isolation:isolate;outline-offset:-5px}
 .lane:focus-visible{outline:4px solid #fff}
-.foot{position:relative;z-index:1;background:var(--meta);border-radius:22px 22px 0 0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--soft);line-height:1.45}
+.foot{position:relative;z-index:9;background:var(--meta);border-radius:22px 22px 0 0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--soft);line-height:1.45}
 .op-mm{--sky1:var(--mm-sky1);--sky2:var(--mm-sky2);--farc:var(--mm-far);--nearc:var(--mm-near);--sea1:var(--mm-sea1);--sea2:var(--mm-sea2);--foam:var(--mm-foam);--tx:var(--mm-ink)}
 .op-sh{--sky1:var(--sh-sky1);--sky2:var(--sh-sky2);--farc:var(--sh-far);--nearc:var(--sh-near);--sea1:var(--sh-sea1);--sea2:var(--sh-sea2);--foam:var(--sh-foam);--tx:var(--sh-ink)}
 .op-pt{--sky1:var(--pt-sky1);--sky2:var(--pt-sky2);--farc:var(--pt-far);--nearc:var(--pt-near);--sea1:var(--pt-sea1);--sea2:var(--pt-sea2);--foam:var(--pt-foam);--tx:var(--pt-ink)}
@@ -45,8 +45,8 @@ h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 .w3 svg{height:calc(var(--b) + 13px*var(--k))}
 .pier{width:calc(112px*var(--k));bottom:calc(var(--b) + 8px*var(--k))}.pier.L{left:calc(-6px*var(--k))}.pier.R{right:calc(-6px*var(--k))}
 .ships{left:0;bottom:calc(var(--b) + 3px*var(--k));width:0;height:0}
-.ship{position:absolute;left:0;bottom:0;width:calc(98px*var(--k));will-change:transform;transition:opacity 1.100s}
-.ship.in,.ship.out{opacity:0}
+.ship{position:absolute;left:0;bottom:0;width:calc(98px*var(--k));will-change:transform;transition:opacity .8s}
+.ship.enter,.ship.out{opacity:0}
 .bob{animation:bob 4.200s ease-in-out infinite;transform-origin:50% 90%;will-change:transform}
 .ship b{position:absolute;left:50%;bottom:calc(100% + 3px);translate:-50% 0;font-size:13px;line-height:1;font-weight:600;white-space:nowrap;background:#fff;color:#0b1f3d;border-radius:9px;padding:4px 7px}
 .ship b[hidden]{display:none}
@@ -75,7 +75,7 @@ h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 @keyframes fly2{from{transform:translate(-40px,calc(60px*var(--k)))}60%{transform:translate(60vw,calc(74px*var(--k)))}to{transform:translate(110vw,calc(80px*var(--k)))}}
 @keyframes wavef{50%{transform:skewY(5deg) scaleX(.94)}}@keyframes tail{50%{transform:rotate(-24deg)}}@keyframes pulse{50%{transform:scale(1.06)}}
 /* dönüşte iskeleler ve ufuk aynalanır, yazılar düz kalır */
-.flip svg,.mir svg{transform:scaleX(-1)}.flip svg text{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(-1)}
+.flip svg,.mir svg{transform:scaleX(-1)}
 /* hava */
 .cl.c,.cl.d,.fall,.fog,.flash{display:none}
 .cl.c{width:calc(96px*var(--k));bottom:calc(var(--b) + 92px*var(--k));animation-duration:110s;animation-delay:-20s}.cl.d{width:calc(82px*var(--k));bottom:calc(var(--b) + 74px*var(--k));animation-duration:100s;animation-delay:-82s}

@@ -13,7 +13,8 @@ assert.equal(next('maltepe-sehir-hatlari','2027-01-01T05:00'),'2027-01-01T09:15'
 assert.equal(next('bostanci-sehir-hatlari','2026-12-23T23:10'),'2026-12-24T00:00'); // gece yarısı
 assert.equal(next('bostanci-sehir-hatlari','2026-12-27T06:30'),'2026-12-27T07:00'); // pazar, Kabataş hattı
 assert(!L('bostanci-sehir-hatlari').trips.some(t=>t[0]==='08:20'),'08:20 ring seferi Büyükada’ya uğramaz');
-for(const l of ALL)for(let t=at('2026-12-23T00:00');t<at('2027-01-06T00:00');t+=3e5){const s=A.stateOf(l,t);assert(s.next.length&&s.ships.length&&s.ships.length<4)}
+const prev={};for(const l of ALL)for(let t=at('2026-12-23T00:00');t<at('2027-01-06T00:00');t+=6e4){const s=A.stateOf(l,t);assert(s.next.length&&s.ships.length===1,l.id+' tek gemi olmalı');const q=s.ships[0];assert(q.p>=0&&q.p<=1);
+ const k=l.id+l.back;if(prev[k]&&prev[k].key!==q.key)assert(prev[k].p===0||prev[k].p>.6,l.id+' gemi yolun ortasında kayboldu '+new Date(t+108e5).toISOString()+' '+prev[k].p);prev[k]=q}
 const bk=(id,s)=>new Date(A.stateOf(A.view(L(id),true),at(s)).next[0].t+108e5).toISOString().slice(0,16);
 assert.equal(bk('bostanci-mavi-marmara','2026-12-23T22:00'),'2026-12-24T06:20'); // 22:35 yalnız Heybeliada
 assert.equal(bk('bostanci-sehir-hatlari','2026-12-23T07:00'),'2026-12-23T08:30'); // 08:20 Bostancı'ya varmaz

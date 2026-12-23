@@ -14,13 +14,13 @@ function tick(){
  if(cur){drawDetail(t);return}
  const st=lanes.map(l=>({l,s:stateOf(l.L,t)}));
  for(const{l,s}of st){const n=s.next[0];l.sc.draw(s.ships,s.boarding);if(!n)continue;
-  put(l.q('time'),hm(n.t));const dw=dayWord(n.t,t);put(l.q('.in'),dw&&n.t-t>6*60*MIN?`${dw} ilk sefer`:gap(n.t-t));l.a.classList.toggle('soon',n.t-t<10*MIN);
+  put(l.q('time'),hm(n.t));const dw=dayWord(n.t,t);put(l.q('.txt .in'),dw&&n.t-t>6*60*MIN?`${dw} ilk sefer`:gap(n.t-t));l.a.classList.toggle('soon',n.t-t<10*MIN);
   put(l.q('.op'),OPS[l.L.op].name+(n.via?` · ${n.via=="3 ada"?"3 adaya uğrar":"Heybeli’ye uğrar"}`:''));
   put(l.q('.nx'),'Sonra '+s.next.slice(1,4).map(x=>hm(x.t)).join('   '));
   l.a.setAttribute('aria-label',`${l.L.full}, ${OPS[l.L.op].name}, sıradaki kalkış ${hm(n.t)}`)}
  st.sort((a,b)=>(a.s.next[0]?.t??9e15)-(b.s.next[0]?.t??9e15));const o=st.map(x=>x.l.L.id).join();
  if(o!==order){const first=!order,old=new Map(lanes.map(l=>[l,l.a.getBoundingClientRect()]));order=o;
-  st.forEach((x,i)=>x.l.a.style.order=i);
+  st.forEach((x,i)=>{x.l.a.style.order=i;x.l.a.style.zIndex=i+1}); // Safari üst üste binme sırasını order'dan almıyor
   if(!first&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const l of lanes){const a=old.get(l),b=l.a.getBoundingClientRect();if(a.top-b.top||a.left-b.left)l.a.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,1.2,.4,1)'})}}
 }
 // ---- Gidiş / dönüş düğmesi ----

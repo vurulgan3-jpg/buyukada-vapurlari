@@ -34,6 +34,8 @@ function paint(t){
 }
 
 // ---- Sahne ----
+// Dönüşte iskeleler CSS ile aynalanır. Tabela yazısı burada bir kez daha aynalanıp düz okunur (CSS ile yapılınca Safari'de kayıyor)
+const unflip=s=>s.replace(/<text x="([\d.]+)"/g,(m,x)=>`<text transform="translate(${2*x} 0) scale(-1 1)" x="${x}"`);
 const wave=(W,H,amp,per)=>{amp*=WX?WX.sea:1;let d=`M0 ${amp}`;for(let x=0;x<W;x+=per)d+=`q${per/4} ${-amp*2} ${per/2} 0t${per/2} 0`;return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}V${H}H0Z"/></svg>`};
 const gull=`<svg viewBox="0 0 60 44"><g class="wb"><path d="M28 22Q22 6 2 6Q14 12 20 25Z" fill="${c('#b7c6d8')}"/><path d="M2 6q7 .6 11 3l-3 3Q6 8 2 6Z" fill="${c('#2b3546')}"/></g><path d="M10 25Q24 16 40 19Q44 14.500 49 17Q52 18.500 51.500 21Q46 31 30 30Q18 30 4 28.500Q5 26 10 25Z" fill="${c('#ffffff')}"/><path d="M10 27Q30 30 47 25Q41 31 30 30Q18 30 4 28.500Z" fill="${c('#cfdbe8')}"/><path d="M51 18.300L58 21Q55 22.600 51.300 21.600Z" fill="${c('#ff9d1f')}"/><circle cx="48" cy="19" r="1.100" fill="#14263f"/><g class="wf"><path d="M36 21Q32 3 10-1Q20 9 24 25Z" fill="${c('#e9f0f7')}"/><path d="M10-1q8 1.600 12 4.600l-4 3Q14 2 10-1Z" fill="${c('#2b3546')}"/></g></svg>`;
 const cloud=`<svg viewBox="0 0 120 44"><path d="M14 42Q0 42 2 31Q4 22 15 23Q17 9 33 10Q42-2 58 4Q70 7 72 17Q84 10 94 19Q99 25 97 29Q116 27 117 37Q116 42 108 42Z" fill="var(--cloud)"/><path d="M14 42Q0 42 2 31Q20 40 46 34Q74 42 97 29Q116 27 117 37Q116 42 108 42Z" fill="var(--cloud2)" opacity=".7"/></svg>`;
@@ -45,7 +47,7 @@ function makeScene(host,L,k){
  host.innerHTML=`<i class="stars"></i><i class="sun"></i><i class="moon"></i>
  <div class="cl a">${cloud}</div><div class="cl b">${cloud}</div><div class="cl c">${cloud}</div><div class="cl d">${cloud}</div><i class="flash"></i>
  <div class="far${L.back?" mir":""}">${farHills}</div><div class="sea"></div>${wv('w1',50,1.6,46)}
- <div class="pier L${L.back?" flip":""}">${PIERS[L.from]}</div><div class="pier R${L.back?" flip":""}">${PIERS[L.to]}</div>
+ <div class="pier L${L.back?" flip":""}">${L.back?unflip(PIERS[L.from]):PIERS[L.from]}</div><div class="pier R${L.back?" flip":""}">${L.back?unflip(PIERS[L.to]):PIERS[L.to]}</div>
  <div class="walk">${rep(3,i=>`<svg viewBox="-5 -4 10 14" style="--i:${i}">${heads(0,0,1,0)}</svg>`)}</div>
  ${wv('w2',34,2,64)}<div class="ships"></div>${wv('w3',21,2.4,88)}
  <div class="gulls">${rep(3,i=>`<div class="gl g${i}"><div>${gull}</div></div>`)}</div><i class="fog"></i><i class="fall f1"></i><i class="fall f2"></i>`;
@@ -53,19 +55,21 @@ function makeScene(host,L,k){
  return {host,draw(list,boarding){
   const w=host.clientWidth,sw=98*k,x0=58*k,x1=w-68*k-sw;const seen=new Set();
   for(const s of list){seen.add(s.key);let e=els.get(s.key);
-   if(!e){e=document.createElement('div');e.className='ship in';e.innerHTML=`<div class="wake"></div><div class="bob"><div class="puff">${rep(3,i=>`<i style="--i:${i}"></i>`)}</div>${SHIPS[o]}</div><b></b>`;box.append(e);els.set(s.key,e);void e.offsetWidth;e.classList.remove('in')}
+   if(!e){e=document.createElement('div');e.className='ship enter';e.innerHTML=`<div class="wake"></div><div class="bob"><div class="puff">${rep(3,i=>`<i style="--i:${i}"></i>`)}</div>${SHIPS[o]}</div><b></b>`;const wait=box.childElementCount?900:0;box.append(e);els.set(s.key,e);void e.offsetWidth;if(wait)setTimeout(()=>e.classList.remove('enter'),wait);else e.classList.remove('enter')}
    e.style.transform=`translate3d(${(x0+(x1-x0)*ease(s.p)).toFixed(2)}px,0,0)`;e.dataset.x=x0+(x1-x0)*ease(s.p);
    e.classList.toggle('go',s.p>0&&s.p<1);e.classList.toggle('hot',!!s.hot||(s.p>0&&s.p<1));
-   const b=e.lastElementChild,tx=s.label||'';if(b.textContent!==tx)b.textContent=tx;b.hidden=!tx}
-  for(const[key,e]of els)if(!seen.has(key)){els.delete(key);e.classList.add('out');setTimeout(()=>e.remove(),1200)}
+   const b=e.lastElementChild,tx=s.p>.14&&s.label||'';if(b.textContent!==tx)b.textContent=tx;b.hidden=!tx}
+  for(const[key,e]of els)if(!seen.has(key)){els.delete(key);e.classList.add('out');setTimeout(()=>e.remove(),900)}
   host.classList.toggle('board',!!boarding)}};
 }
-// Hattın o anki hâli
+// Hattın o anki hâli. Sahnede her zaman tek gemi var: yolda olan varsa o, yoksa sıradaki seferi bekleyen.
+// Sıradaki kalkışa az kala yoldaki gemi karşıya varmış olur ki yeni gemi iskeleye geçebilsin.
 function stateOf(L,t){
- const all=around(L,t),next=all.filter(x=>x.t>=t-2e4),go=all.filter(x=>x.t<t&&x.t+x.dur+3*MIN>t);
- const ships=go.map(x=>{const p=clamp((t-x.t)/x.dur);return{key:x.t,p,label:p<1?`${L.approx?'≈ ':''}${hm(x.t+x.dur)} varış`:'Vardı'}});
- const n=next[0];if(n&&!ships.some(s=>s.key==n.t)&&!ships.some(s=>s.p<.5))ships.push({key:n.t,p:0,hot:n.t-t<12*MIN});
- return{next,ships,go,boarding:n&&n.t-t<10*MIN};
+ const all=around(L,t),next=all.filter(x=>x.t>=t-2e4),n=next[0],g=all.filter(x=>x.t<t).pop();let ship=null;
+ if(g){const f=all.find(x=>x.t>g.t),arr=g.t+g.dur,free=f?Math.max(f.t-5*MIN,g.t+(f.t-g.t)*.6):Infinity,end=Math.min(arr,free);
+  if(t<Math.min(arr+3*MIN,free))ship={key:g.t,p:clamp((t-g.t)/(end-g.t)),label:t<arr?`${L.approx?'≈ ':''}${hm(arr)} varış`:'Vardı'}}
+ const docked=!ship&&n;if(docked)ship={key:n.t,p:0,hot:n.t-t<12*MIN};
+ return{next,ships:ship?[ship]:[],boarding:!!docked&&n.t-t<10*MIN};
 }
 const gap=(ms)=>{const m=Math.ceil(ms/MIN);return ms<=2e4?'Kalkıyor':m<60?`${m} dk sonra`:m%60?`${Math.floor(m/60)} sa ${m%60} dk sonra`:`${m/60} saat sonra`};
 const dayWord=(t,n)=>{const d=Math.round((day0(t)-day0(n))/DAY);return d==0?'':d==1?'yarın':['pazar','pazartesi','salı','çarşamba','perşembe','cuma','cumartesi'][loc(t).getUTCDay()]};
