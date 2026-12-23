@@ -17,6 +17,8 @@ Uygulamanın adresini Safari'de aç, Paylaş düğmesine, sonra "Ana Ekrana Ekle
 | `src/app.js` | Ana ekran, gidiş/dönüş düğmesi ve ayrıntı ekranı |
 | `src/style.css`, `src/pwa.css` | Görünüm ve hareketler |
 
+`main` dalına yüklenen sürümü telefonlardaki uygulama kendisi alır: öne geldiğinde bakar, yenilenir ve "Uygulama güncellendi" yazar. Yeniden kurmak gerekmez.
+
 Değişiklikten sonra:
 
     node tools/test.js && node tools/build.js
