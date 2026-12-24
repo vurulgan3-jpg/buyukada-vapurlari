@@ -1,6 +1,6 @@
 // Ana ekrana eklenen sürümü docs/ klasörüne (GitHub Pages burayı yayınlar) üretir
 const fs=require('fs'),r=f=>fs.readFileSync(__dirname+'/../src/'+f,'utf8');
-const js=['art.js','piers.js','data.js','ops.js','weather.js','engine.js','app.js'].map(r).join('\n');
+const js=['art.js','piers.js','data.js','ops.js','weather.js','engine.js','seabed.js','app.js'].map(r).join('\n');
 const sizes=[[375,667,2],[375,812,3],[414,896,2],[414,896,3],[390,844,3],[393,852,3],[402,874,3],[428,926,3],[430,932,3],[440,956,3]];
 const splash=sizes.map(([w,h,d])=>`<link rel="apple-touch-startup-image" media="(device-width:${w}px) and (device-height:${h}px) and (-webkit-device-pixel-ratio:${d}) and (orientation:portrait)" href="splash-${w*d}x${h*d}.png">`).join('\n');
 let h=r('shell.html').replace(/<meta name="claude:search"[^>]*>\n/,'').replace('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover')

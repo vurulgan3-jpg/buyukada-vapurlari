@@ -28,12 +28,21 @@ h1{font-size:27px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 #swap{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;min-height:48px;padding:0 18px 0 14px;background:#ffc21c;color:#0b1f3d;font-size:17px;box-shadow:inset 0 -4px 0 #d99400}
 #swap:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #d99400}#swap svg{transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}#swap.on svg{rotate:180deg}
 #alert{display:flex;align-items:center;gap:12px;background:#ffc21c;color:#0b1f3d;padding:9px 18px;font-size:14.500px;line-height:1.3;font-weight:600}#alert[hidden]{display:none}#alert svg{flex:none}
-#alert+#lanes{background:var(--meta)}#dalert{margin-top:16px;padding:11px 14px;border-radius:14px;background:#ffc21c;color:#0b1f3d!important;font-weight:600}#alert.strong,#dalert.strong{background:#c4212f;color:#fff!important}
+#lanes{background:var(--meta)}#alert:not([hidden])+#lanes{background:#ffc21c}#alert.strong:not([hidden])+#lanes{background:#c4212f}#dalert{margin-top:16px;padding:11px 14px;border-radius:14px;background:#ffc21c;color:#0b1f3d!important;font-weight:600}#alert.strong,#dalert.strong{background:#c4212f;color:#fff!important}
 .foot a{color:inherit}
 #lanes{flex:1;display:grid;grid-auto-rows:minmax(180px,1fr)}
 .lane{position:relative;display:block;color:inherit;text-decoration:none;overflow:hidden;border-radius:26px 26px 0 0;margin-bottom:-24px;isolation:isolate;outline-offset:-5px}
 .lane:focus-visible{outline:4px solid #fff}
-.foot{position:relative;z-index:9;background:var(--meta);border-radius:22px 22px 0 0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--soft);line-height:1.45}
+.foot{--deep1:#0f427f;--deep2:#0a2a5a;position:relative;z-index:9;overflow:hidden;padding:30px 18px calc(92px + env(safe-area-inset-bottom,0px));font-size:13px;color:#cfe0f7;line-height:1.45}
+.isnight .foot{--deep1:#0b1a45;--deep2:#070f2a;color:#b9c7e6}.foot>*{position:relative}
+.foot .deep{position:absolute;inset:20px 0 0;background:linear-gradient(var(--deep1),var(--deep2))}
+.foot .crest{position:absolute;left:0;top:2px;height:26px;overflow:hidden;--p:88px;animation:slide 7s linear infinite;will-change:transform}.crest svg{display:block;overflow:visible}.crest path{fill:var(--deep1);stroke:#bfe0ff;stroke-width:1.500;stroke-opacity:.45}
+.foot .bed{position:absolute;inset:auto 0 0;height:calc(84px + env(safe-area-inset-bottom,0px)*.6)}.bed svg{display:block;width:100%;height:100%}
+.fish{animation:swim 34s linear -14s infinite}.fish.b{animation:swimb 46s linear -15s infinite}.fish.d{animation-delay:-20s}
+.ftail{animation:wag .5s ease-in-out infinite alternate;transform-origin:-9px 0}
+.weed{animation:sway 4s ease-in-out infinite alternate;transform-origin:0 0}.bub{animation:rise 6.800s ease-in infinite}
+@keyframes swim{from{transform:translateX(-420px)}to{transform:translateX(420px)}}@keyframes swimb{from{transform:translateX(560px) scaleX(-1)}to{transform:translateX(-560px) scaleX(-1)}}
+@keyframes wag{from{transform:scaleX(1)}to{transform:scaleX(.6)}}@keyframes sway{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-58px);opacity:0}}
 .op-mm{--sky1:var(--mm-sky1);--sky2:var(--mm-sky2);--farc:var(--mm-far);--nearc:var(--mm-near);--sea1:var(--mm-sea1);--sea2:var(--mm-sea2);--foam:var(--mm-foam);--tx:var(--mm-ink)}
 .op-sh{--sky1:var(--sh-sky1);--sky2:var(--sh-sky2);--farc:var(--sh-far);--nearc:var(--sh-near);--sea1:var(--sh-sea1);--sea2:var(--sh-sea2);--foam:var(--sh-foam);--tx:var(--sh-ink)}
 .op-pt{--sky1:var(--pt-sky1);--sky2:var(--pt-sky2);--farc:var(--pt-far);--nearc:var(--pt-near);--sea1:var(--pt-sea1);--sea2:var(--pt-sea2);--foam:var(--pt-foam);--tx:var(--pt-ink)}
@@ -138,9 +147,9 @@ button{font:inherit;font-weight:600;cursor:pointer}
 html{background:#0b2a5c;-webkit-text-size-adjust:100%}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #toast{position:fixed;white-space:nowrap;z-index:20;left:50%;translate:-50% 0;bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#ffc21c;color:#0b1f3d;font-size:17px;font-weight:600;padding:12px 22px;border-radius:99px;box-shadow:inset 0 -4px 0 #d99400;animation:toast .45s cubic-bezier(.3,1.5,.5,1)}#toast[hidden]{display:none}@keyframes toast{from{transform:translateY(90px)}}
 #ver{margin-top:4px}
-#hint{margin-top:6px;color:var(--ink);font-size:15px}
+#hint{margin-top:6px;color:#fff;font-size:15px}
 .app header{background:#0b2a5c;color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}.app .sub{color:#c3d3f0}.app #clock{color:#fff}
-.app #lanes{background:#0b2a5c}
+body.app{background:#0b2a5c}.app #alert[hidden]+#lanes{background:#0b2a5c}
 .app .top{top:calc(env(safe-area-inset-top,0px) + 8px)}.app #world{height:calc(clamp(270px,44vh,420px) + env(safe-area-inset-top,0px))}
 .app #detail::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b1f3d73;z-index:7}
 </style></head><body>
@@ -148,7 +157,7 @@ html{background:#0b2a5c;-webkit-text-size-adjust:100%}body{overscroll-behavior:n
 <button id="swap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9H21L16 4M22 17H5L10 22"/></svg><span id="swapt">Dönüş</span></button></header>
 <div id="alert" role="status" hidden><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 9H18Q23 9 23 5.500T19 2M2 15H25Q28.500 15 28.500 18.500T25 22M2 21H14Q17 21 17 23.500"/></svg><p id="alertt"></p></div>
 <main id="lanes"></main>
-<footer class="foot"><span id="fresh"></span> Resmî uygulama değildir. Hava: <a href="https://open-meteo.com/">Open-Meteo</a><p id="ver"></p><p id="hint" hidden></p></footer></div>
+<footer class="foot"><i class="deep"></i><div class="crest"></div><div class="bed"></div><div><span id="fresh"></span> Resmî uygulama değildir. Hava: <a href="https://open-meteo.com/">Open-Meteo</a><p id="ver"></p><p id="hint" hidden></p></div></footer></div>
 <p id="toast" role="status" hidden>Uygulama güncellendi</p>
 <section id="detail" hidden aria-label="Hat ayrıntısı">
  <div class="top"><div><h2 id="dp"></h2><p id="do"></p></div><button id="close" aria-label="Kapat"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
@@ -437,6 +446,17 @@ function stateOf(L,t){
 const gap=(ms)=>{const m=Math.ceil(ms/MIN);return ms<=2e4?'Kalkıyor':m<60?`${m} dk sonra`:m%60?`${Math.floor(m/60)} sa ${m%60} dk sonra`:`${m/60} saat sonra`};
 const dayWord=(t,n)=>{const d=Math.round((day0(t)-day0(n))/DAY);return d==0?'':d==1?'yarın':['pazar','pazartesi','salı','çarşamba','perşembe','cuma','cumartesi'][loc(t).getUTCDay()]};
 
+// ---- En alttaki deniz dibi ----
+const fishy=(x,y,s,a,b,cls)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="fish ${cls}"><path class="ftail" d="M-9 0L-18-7Q-15 0-18 7Z" fill="${c(b)}"/><path d="M-3-6Q2-12 7-6Z" fill="${c(b)}"/><path d="M-11 0Q-2-10 9-5Q14-2 14 0Q14 2 9 5Q-2 10-11 0Z" fill="${c(a)}"/><path d="M1-7Q-2 0 1 7L4 6.500Q1 0 4-6.500Z" fill="${c('#ffffff')}" opacity=".85"/><circle cx="9" cy="-1.500" r="1.700" fill="#fff"/><circle cx="9.500" cy="-1.500" r=".9" fill="#14263f"/></g></g>`;
+const weed=(x,h,d)=>`<g transform="translate(${x} 74)"><path class="weed" style="animation-delay:${d}s" d="M0 0Q-7 ${-h*.3} 0 ${-h*.5}T0 ${-h}Q6 ${-h*.7} 4 ${-h*.5}T5 0Z" fill="${c('#1f9d7a')}"/></g>`;
+const seabed=`<svg viewBox="0 0 390 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+${weed(22,44,0)}${weed(32,30,-1.2)}${weed(346,34,-.6)}${weed(357,50,-2)}${weed(367,28,-1.6)}
+${fishy(150,22,1,'#ff9d1f','#e0631b','a')}${fishy(250,40,.8,'#ffc21c','#d99400','b')}${fishy(90,46,.7,'#ff6b6b','#c4212f','d')}
+<path d="M0 84V70Q48 58 104 67T214 66T318 68T390 63V84Z" fill="${c('#d9b876')}"/><path d="M0 84V77Q70 70 150 76T300 76T390 73V84Z" fill="${c('#c49f5c')}"/>
+<path transform="translate(122 70) rotate(12)" d="M0-7L2-2.200L7-2L3 1.300L4.500 6.500L0 3.500L-4.500 6.500L-3 1.300L-7-2L-2-2.200Z" fill="${c('#ff7a59')}" stroke="${c('#ff7a59')}" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(276 69)"><path d="M-8 3Q-8-7 0-7T8 3Z" fill="${c('#f6d7e0')}"/><path d="M-4 3L-2.500-6M0 3V-7M4 3L2.500-6" stroke="${c('#d99bb0')}" stroke-width="1.200"/></g>
+${rep(4,i=>`<circle class="bub" style="animation-delay:${-i*1.7}s" cx="${[44,200,330,206][i]}" cy="62" r="${[2,2.6,1.8,1.5][i]}" fill="none" stroke="#cfeaff" stroke-width="1"/>`)}</svg>`;
+
 const $=s=>document.querySelector(s);
 const main=$('#lanes');
 // Yön: son seçim 6 saat hatırlanır, sonra yeniden adaya gidiş açılır
@@ -512,13 +532,14 @@ function route(){const L=LINES.find(l=>'#'+l.id===location.hash);if(L){if(!cur||
 main.addEventListener('click',()=>opened=true);addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)$('#close').click()});
 addEventListener('resize',()=>{build();tick()});
 const stale=iso(now())>VALID_TO||now()-Date.parse(CHECKED)>75*DAY;$('#fresh').textContent=stale?'Bu saatler 23 Aralık 2026 tarihli, eskimiş olabilir. Yola çıkmadan işletmeden doğrula.':'Kış tarifesi, 23 Aralık 2026.';
+$('.crest').innerHTML=wave(3200,40,2.4,88);$('.bed').innerHTML=seabed;
 paintDir();build();paint(now());tick();route();
 loadWx();setInterval(loadWx,6e5);
 setInterval(tick,1000);setInterval(()=>paint(now()),30000);document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('sleep',document.hidden);if(!document.hidden){paint(now());tick();loadWx()}});
 
 // ---- Ana ekran sürümü ----
 // Yeni sürüm: uygulama öne gelince ve yarım saatte bir bakılır. Hazır olunca ana ekrandayken kendini yeniler, yeniden kurulum gerekmez.
-const VER='bc83dc051d',BUILT='23 Aralık 2026 21:23';let pending=false;
+const VER='1a3855d9bc',BUILT='24 Aralık 2026 11:10';let pending=false;
 if('serviceWorker' in navigator){const sw=navigator.serviceWorker;let last=0;
  const look=()=>{if(document.hidden||Date.now()-last<6e4)return;last=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
  const check=async()=>{const k=(await caches.keys()).filter(x=>x.startsWith('buyukada-'));pending=k.length>0&&!k.includes('buyukada-'+VER)};

@@ -14,6 +14,7 @@ Uygulamanın adresini Safari'de aç, Paylaş düğmesine, sonra "Ana Ekrana Ekle
 | `src/piers.js` | İskeleler |
 | `src/engine.js` | Saat, güneş ve sahne: dalga, bulut, martı, gemi konumu |
 | `src/weather.js` | Hava kaynağı, rüzgâr ve lodos uyarısı eşikleri (`LIMIT`) |
+| `src/seabed.js` | En alttaki deniz dibi (balıklar, yosun, kum) |
 | `src/app.js` | Ana ekran, gidiş/dönüş düğmesi ve ayrıntı ekranı |
 | `src/style.css`, `src/pwa.css` | Görünüm ve hareketler |
 

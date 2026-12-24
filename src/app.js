@@ -73,6 +73,7 @@ function route(){const L=LINES.find(l=>'#'+l.id===location.hash);if(L){if(!cur||
 main.addEventListener('click',()=>opened=true);addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)$('#close').click()});
 addEventListener('resize',()=>{build();tick()});
 const stale=iso(now())>VALID_TO||now()-Date.parse(CHECKED)>75*DAY;$('#fresh').textContent=stale?'Bu saatler 23 Aralık 2026 tarihli, eskimiş olabilir. Yola çıkmadan işletmeden doğrula.':'Kış tarifesi, 23 Aralık 2026.';
+$('.crest').innerHTML=wave(3200,40,2.4,88);$('.bed').innerHTML=seabed;
 paintDir();build();paint(now());tick();route();
 loadWx();setInterval(loadWx,6e5);
 setInterval(tick,1000);setInterval(()=>paint(now()),30000);document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('sleep',document.hidden);if(!document.hidden){paint(now());tick();loadWx()}});
